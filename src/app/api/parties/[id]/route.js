@@ -4,7 +4,7 @@ import Party from '../../../../models/Party';
 import Bill from '../../../../models/Bill';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'kst_apnidukaan';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 const getUserFromToken = (request) => {
   const authHeader = request.headers.get('Authorization');
@@ -30,7 +30,7 @@ export async function DELETE(request, { params }) {
       return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
     }
 
-    const { id } = params;
+    const { id } = await params;
 
     // First, delete all bills associated with this party
     await Bill.deleteMany({ partyId: id, userId: user.id });

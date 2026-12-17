@@ -18,11 +18,14 @@ export async function POST(request) {
       category,
       phoneNumber
     } = await request.json();
+    if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
+      return NextResponse.json({ message: 'Email and password are required' }, { status: 400 });
+    }
 
     console.log('Signup data received for email:', email);
     // console.log('Password received (for debug, remove in prod):', password); // DANGER: Do not log plain passwords in production!
 
-    if (!shopName || !ownerName || !email || !password || !location || !category || !phoneNumber) {
+    if (!shopName || !ownerName || !location || !category || !phoneNumber) {
       console.log('Error: All fields are required.');
       return NextResponse.json(
         { message: 'All fields are required' },

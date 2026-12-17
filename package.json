@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@google-cloud/vision": "^5.3.0",
+    "@google-cloud/vision": "6.3.1",
     "@google/generative-ai": "^0.24.1",
     "bcryptjs": "^3.0.2",
     "cloudinary": "^2.7.0",
@@ -17,22 +17,20 @@
     "gsap": "^3.13.0",
     "jsbarcode": "^3.11.6",
     "jsonwebtoken": "^9.0.2",
-    "jspdf": "^3.0.1",
+    "jspdf": "4.2.1",
     "jspdf-autotable": "^5.0.2",
     "lenis": "^1.3.8",
     "localforage": "^1.10.0",
     "lucide-react": "^0.511.0",
-    "mongodb": "^6.16.0",
-    "mongoose": "^8.15.1",
+    "mongoose": "9.13.6",
     "motion": "^12.23.12",
-    "net": "^1.0.2",
-    "next": "15.3.3",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "next": "15.5.31",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-router-dom": "^7.6.1",
     "react-to-print": "^3.1.0",
     "uuid": "^11.1.0",
-    "xlsx": "^0.18.5"
+    "write-excel-file": "4.1.17"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -40,7 +38,18 @@
     "@types/node": "22.15.29",
     "@types/react": "19.1.6",
     "eslint": "^9",
-    "eslint-config-next": "15.3.3",
+    "eslint-config-next": "15.5.31",
     "tailwindcss": "^4"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.35"
+    },
+    "archiver-node": {
+      "minimatch": "11.0.13"
+    }
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }

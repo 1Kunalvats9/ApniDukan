@@ -4,7 +4,7 @@ import Bill from '../../../../models/Bill';
 import jwt from 'jsonwebtoken';
 import { deleteFromCloudinary } from '../../../../lib/cloudinary';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'kst_apnidukaan';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 // Helper function to get user from token
 const getUserFromToken = (request) => {
@@ -28,7 +28,7 @@ export async function PATCH(request, { params }) {
             return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
         }
 
-        const { id } = params; // Get bill ID from the URL
+        const { id } = await params; // Get bill ID from the URL
         const { status } = await request.json(); // Get new status from the request body
 
         // Validate the incoming status
@@ -42,7 +42,7 @@ export async function PATCH(request, { params }) {
         const updatedBill = await Bill.findOneAndUpdate(
             { _id: id, userId: user.id },
             { paymentStatus: status },
-            { new: true } // This option returns the updated document
+            { returnDocument: 'after' } // This option returns the updated document
         ).populate('partyId', 'name phoneNumber');
 
         if (!updatedBill) {
@@ -66,7 +66,7 @@ export async function DELETE(request, { params }) {
             return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
         }
 
-        const { id } = params;
+        const { id } = await params;
 
         // Find the bill first to get image info for cleanup
         const bill = await Bill.findOne({ _id: id, userId: user.id });

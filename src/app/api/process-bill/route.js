@@ -6,7 +6,7 @@ import path from 'path';
 import fs from 'fs';
 
 // --- Authentication ---
-const JWT_SECRET = process.env.JWT_SECRET || 'kst_apnidukaan';
+const JWT_SECRET = process.env.JWT_SECRET;
 const getUserFromToken = (request) => {
     const authHeader = request.headers.get('Authorization');
     if (!authHeader || !authHeader.startsWith('Bearer ')) return null;

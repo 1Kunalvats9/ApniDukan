@@ -1,5 +1,6 @@
 'use client';
 
+import { escapeHtml } from '../../../utils/escapeHtml';
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { ShoppingBag, ScanLine, Phone, X, Check, Receipt } from 'lucide-react';
 import { useAppContext } from '../../../context/AppContext';
@@ -8,7 +9,7 @@ import CartItem from '../../components/ui/CartItem';
 import CartSelector from '../../components/ui/CartSelector';
 import QuantitySelectorModal from '../../components/ui/QuantitySelectorModal';
 import { getCurrentBillNumber } from '../../../utils/storage';
-import * as XLSX from 'xlsx';
+import writeExcelFile from 'write-excel-file/browser';
 
 const SellPage = () => {
   const { 
@@ -68,7 +69,7 @@ const SellPage = () => {
     return buckets;
   }, []);
 
-  const handleExportSales = useCallback(() => {
+  const handleExportSales = useCallback(async () => {
     if (!exportStartDate || !exportEndDate) {
       setExportError('Please select both start and end dates.');
       return;
@@ -133,7 +134,7 @@ const SellPage = () => {
               monthTotal += amount;
               rows.push([
                 new Date(sale.date).toLocaleString('en-IN'),
-                sale.billNumber,
+                sale.billNumber ?? '',
                 sale.customerId || '',
                 item.name,
                 qtyStr,
@@ -161,11 +162,8 @@ const SellPage = () => {
       rows.push(['Total Orders', overallOrders]);
       rows.push(['Total Sales Amount (₹)', overallTotal]);
 
-      const ws = XLSX.utils.aoa_to_sheet(rows);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Sales');
       const filename = `sales_${exportStartDate}_to_${exportEndDate}.xlsx`;
-      XLSX.writeFile(wb, filename);
+      await writeExcelFile(rows, { sheet: 'Sales' }).toFile(filename);
 
       setShowExportModal(false);
       setExportStartDate('');
@@ -384,8 +382,8 @@ const SellPage = () => {
       const hsnDisplay = item.hsnSacCode ? ` (HSN: ${item.hsnSacCode})` : '';
       return `
         <tr style="font-size: 0.9rem; line-height: 1.2;">
-            <td style="padding: 1px 2px;">${item.name}${hsnDisplay}</td>
-            <td style="padding: 1px 2px; text-align: right;">${formatQuantityWithUnit(item.cartQuantity, item.unit || 'pc')}</td>
+            <td style="padding: 1px 2px;">${escapeHtml(item.name)}${escapeHtml(hsnDisplay)}</td>
+            <td style="padding: 1px 2px; text-align: right;">${escapeHtml(formatQuantityWithUnit(item.cartQuantity, item.unit || 'pc'))}</td>
             <td style="padding: 1px 2px; text-align: right;">₹${Number(item.originalPrice).toFixed(2)}</td>
             <td style="padding: 1px 2px; text-align: right;">₹${Number(item.discountedPrice).toFixed(2)}</td>
             <td style="padding: 1px 2px; text-align: right;">₹${(Number(item.discountedPrice) * Number(item.cartQuantity)).toFixed(2)}</td>
@@ -478,10 +476,10 @@ const SellPage = () => {
                 </div>
 
                 <div class="mb-4 border-b pb-2 border-dashed">
-                    <p class="font-bold text-sm">Customer: ${activeCart.customerPhone || 'WALK-IN'}</p>
+                    <p class="font-bold text-sm">Customer: ${escapeHtml(activeCart.customerPhone || 'WALK-IN')}</p>
                     <p class="font-bold text-sm">Date: ${formattedDate}</p>
                     <p class="font-bold text-sm">Time: ${formattedTime}</p>
-                    <p class="font-bold text-sm">Bill No: ${billNumber}</p>
+                    <p class="font-bold text-sm">Bill No: ${escapeHtml(billNumber)}</p>
                 </div>
 
                 <table>

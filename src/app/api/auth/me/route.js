@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 import connectDb from '../../../../lib/connectDb';
 import User from '../../../../models/User';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'kst_apnidukaan';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 export async function GET(request) {
   console.log('--- API /api/auth/me GET request received ---');

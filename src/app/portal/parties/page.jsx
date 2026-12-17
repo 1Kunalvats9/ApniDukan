@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { useAppContext } from "../../../context/AppContext";
-import * as XLSX from 'xlsx';
+import writeExcelFile from 'write-excel-file/browser';
 
 const PartiesPage = () => {
   const router = useRouter();
@@ -394,7 +394,7 @@ const PartiesPage = () => {
     linkElement.click();
   };
 
-  const exportCheckoutsExcel = () => {
+  const exportCheckoutsExcel = async () => {
     const [year, month] = exportMonth.split('-');
     const startDate = new Date(year, month - 1, 1);
     const endDate = new Date(year, month, 0, 23, 59, 59);
@@ -416,11 +416,14 @@ const PartiesPage = () => {
       'Items': sale.items.map(item => `${item.name} (${item.cartQuantity})`).join(', ')
     }));
 
-    const ws = XLSX.utils.json_to_sheet(excelData);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Checkouts');
-    
-    XLSX.writeFile(wb, `checkouts_${year}_${month}.xlsx`);
+    const rows = excelData.length
+      ? [Object.keys(excelData[0]), ...excelData.map(row => Object.values(row))]
+      : [];
+    try {
+      await writeExcelFile(rows, { sheet: 'Checkouts' }).toFile(`checkouts_${year}_${month}.xlsx`);
+    } catch {
+      setError('Could not export checkouts. Please try again.');
+    }
   };
 
   const filteredParties = parties.filter(party =>
@@ -788,7 +791,7 @@ const PartiesPage = () => {
             </div>
             <div className="p-4">
               <p className="text-sm text-slate-600 mb-4">
-                The AI found these items in the bill that don't exist in your inventory. Review and confirm to add them.
+                The AI found these items in the bill that don&apos;t exist in your inventory. Review and confirm to add them.
               </p>
               <div className="max-h-64 overflow-y-auto border rounded-md">
                 <table className="w-full">

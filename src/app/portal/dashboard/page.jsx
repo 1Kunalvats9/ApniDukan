@@ -5,11 +5,11 @@ import { useAppContext } from '../../../context/AppContext';
 import StatCard from '../../components/ui/StatCard';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { getBillNumber } from '../../../utils/storage';
+import { getCurrentBillNumber } from '../../../utils/storage';
 
 const Dashboard = () => {
   const { analytics, products, sales } = useAppContext();
-  const [todayBillNumber, setTodayBillNumber] = useState(0);
+  const [nextBillNumber, setNextBillNumber] = useState(0);
 
   const router = useRouter()
   const recentSales = [...sales]
@@ -31,12 +31,12 @@ const Dashboard = () => {
     }
   },[])
 
-  // Fetch today's bill number
+  // Reading the counter must not reserve a bill number.
   useEffect(() => {
     const fetchBillNumber = async () => {
       try {
-        const billNumber = await getBillNumber();
-        setTodayBillNumber(billNumber);
+        const billNumber = await getCurrentBillNumber();
+        setNextBillNumber(billNumber + 1);
       } catch (error) {
         console.error('Error fetching bill number:', error);
       }
@@ -67,14 +67,14 @@ const Dashboard = () => {
           color="success"
         />
         <StatCard
-          title="Today's Income"
+          title="Today&apos;s Income"
           value={`₹${analytics.todaysIncome.toFixed(2)}`}
           icon={TrendingUp}
           color="accent"
         />
         <StatCard
           title="Next Bill No"
-          value={todayBillNumber}
+          value={nextBillNumber}
           icon={Receipt}
           color="warning"
         />

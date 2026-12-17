@@ -14,24 +14,9 @@ const UserSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now }
 });
 
-UserSchema.pre('save', async function(next) {
-  console.log('[User Model Pre-Save Hook] - Attempting to save user:', this.email);
-  console.log('[User Model Pre-Save Hook] - Is password modified?', this.isModified('password'));
-
-  if (!this.isModified('password')) {
-    console.log('[User Model Pre-Save Hook] - Password not modified, skipping hashing.');
-    return next();
-  }
-
-  try {
-    console.log('[User Model Pre-Save Hook] - Hashing password...');
-    const salt = await bcrypt.genSalt(10);
-    this.password = await bcrypt.hash(this.password, salt);
-    console.log('[User Model Pre-Save Hook] - Password hashed successfully. Proceeding to save.');
-    next();
-  } catch (error) {
-    console.error('[User Model Pre-Save Hook] - Error during password hashing:', error);
-    next(error); // Pass the error to Mongoose
+UserSchema.pre('save', async function () {
+  if (this.isModified('password')) {
+    this.password = await bcrypt.hash(this.password, 10);
   }
 });
 

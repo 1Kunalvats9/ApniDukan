@@ -87,9 +87,13 @@ const BackupPage = () => {
     try {
       const response = await fetch('/api/transfer', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
 
+      if ([401, 403, 404].includes(response.status)) {
+        setMessage('Legacy transfer is restricted to the designated account.');
+        return;
+      }
       if (!response.ok) throw new Error('Transfer failed');
 
       const data = await response.json();

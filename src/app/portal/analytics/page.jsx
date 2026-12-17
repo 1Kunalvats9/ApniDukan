@@ -250,7 +250,7 @@ const Analytics = () => {
                 <TrendingUp size={24} />
               </div>
               <div className="ml-4">
-                <p className="text-sm text-slate-500">Today's Income</p>
+                <p className="text-sm text-slate-500">Today&apos;s Income</p>
                 <p className="text-xl font-semibold">₹{analytics.todaysIncome.toFixed(2)}</p>
               </div>
             </div>

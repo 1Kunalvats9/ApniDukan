@@ -1,5 +1,6 @@
 'use client';
 
+import { escapeHtml } from '../../../utils/escapeHtml';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Search, Printer, X } from 'lucide-react';
 import { useAppContext } from '../../../context/AppContext';
@@ -92,10 +93,10 @@ const PrintBarcode = () => {
       const barcodeSvgId = `barcode-svg-${i}`;
       labelsHtml += `
         <div class="label-item">
-          <p class="label-name">${selectedProduct.name}</p>
+          <p class="label-name">${escapeHtml(selectedProduct.name)}</p>
           <p class="label-price">₹${(selectedProduct.discountedPrice || selectedProduct.originalPrice || 0).toFixed(2)}</p>
           <svg id="${barcodeSvgId}"></svg>
-          <p class="label-barcode-text">${selectedProduct.barcode}</p>
+          <p class="label-barcode-text">${escapeHtml(selectedProduct.barcode)}</p>
         </div>
       `;
     }

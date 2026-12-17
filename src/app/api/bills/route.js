@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
 import connectDb from '../../../lib/connectDb';
 import Bill from '../../../models/Bill';
-import Party from "../../../models/Party"; // Keep for potential future use
+import Party from "../../../models/Party";
 import { uploadToCloudinary } from '../../../lib/cloudinary';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'kst_apnidukaan';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 const getUserFromToken = (request) => {
   const authHeader = request.headers.get('Authorization');
@@ -73,6 +73,10 @@ export async function POST(request) {
       return NextResponse.json({
         message: 'Party ID, bill number, bill date, and total amount are required'
       }, { status: 400 });
+    }
+
+    if (typeof partyId !== 'string' || !await Party.exists({ _id: partyId, userId: user.id })) {
+      return NextResponse.json({ message: 'Party not found' }, { status: 404 });
     }
 
     const existingBill = await Bill.findOne({

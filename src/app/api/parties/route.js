@@ -3,7 +3,7 @@ import connectDb from '../../../lib/connectDb';
 import Party from '../../../models/Party';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'kst_apnidukaan';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 const getUserFromToken = (request) => {
   const authHeader = request.headers.get('Authorization');

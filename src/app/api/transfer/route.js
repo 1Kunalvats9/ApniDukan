@@ -1,22 +1,23 @@
 import { NextResponse } from 'next/server';
 import mongoose from 'mongoose';
-import connectDb from '../../../lib/connectDb';
-
-const connectDb2 = async () => {
-  try {
-    const conn = await mongoose.createConnection(process.env.MONGODB_URI2);
-    console.log('Connected to second database');
-    return conn;
-  } catch (error) {
-    console.error('Error connecting to second database:', error);
-    throw error;
-  }
-};
+import jwt from 'jsonwebtoken';
 
 export async function POST(request) {
+  // This export covers the entire legacy database, not one shop.
+  const allowedId = process.env.LEGACY_TRANSFER_USER_ID;
+  if (!allowedId) return new Response(null, { status: 404 });
+
+  const token = request.headers.get('Authorization')?.match(/^Bearer (.+)$/)?.[1];
   try {
-    await connectDb();
-    const db2 = await connectDb2();
+    const user = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
+    if (user.id !== allowedId) return new Response(null, { status: 403 });
+  } catch {
+    return new Response(null, { status: 401 });
+  }
+
+  const db2 = mongoose.createConnection();
+  try {
+    await db2.openUri(process.env.MONGODB_URI2);
 
     const Inventory = db2.model('Inventory', new mongoose.Schema({
       inventory: [{
@@ -82,5 +83,7 @@ export async function POST(request) {
   } catch (error) {
     console.error('Data transfer error:', error);
     return NextResponse.json({ message: 'Internal server error' }, { status: 500 });
+  } finally {
+    await db2.close();
   }
 }

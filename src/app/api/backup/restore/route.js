@@ -7,6 +7,9 @@ export async function POST(request) {
   try {
     await connectDb();
     const { email, password } = await request.json();
+    if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
+      return NextResponse.json({ message: 'Email and password are required' }, { status: 400 });
+    }
 
     const backup = await BackupInventory.findOne({ email });
     

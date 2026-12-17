@@ -9,15 +9,8 @@ export async function POST(request) {
 
   try {
     const { email, password } = await request.json();
-    console.log('Received login attempt for email:', email);
-    // console.log('Received password (for debug, remove in prod):', password); // DANGER: Do not log passwords in production!
-
-    if (!email || !password) {
-      console.log('Error: Email or password missing.');
-      return NextResponse.json(
-        { message: 'Email and password are required' },
-        { status: 400 }
-      );
+    if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
+      return NextResponse.json({ message: 'Email and password are required' }, { status: 400 });
     }
 
     // Find the user by email, explicitly selecting the password field
