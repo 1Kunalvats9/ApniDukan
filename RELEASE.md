@@ -17,3 +17,13 @@ Keep the exact production origin (scheme, hostname and port), browser profile an
 3. If records look missing, pause writes. Check the origin, browser profile, database and credentials first. Do not clear site data, import over existing records or run restore as a diagnostic. Keep snapshots intact. Roll back only to a security-patched build and reconcile any newer sales before restoring data.
 
 Next.js 15 is on [maintenance support](https://nextjs.org/support-policy) through January 31, 2027. Plan the next major upgrade before then.
+
+## Password recovery
+
+The production login page links to `/forgot-password`. A valid sign-in on this browser authorizes a change only for the same account. For a signed-out owner, first confirm the person's identity through a trusted channel. On a trusted administrator machine with the production `MONGODB_URI` and `JWT_SECRET` already in the environment, run the following with the owner's email and the actual production origin.
+
+```sh
+node scripts/password-link.mjs owner@example.com https://your-site.example
+```
+
+Share the printed URL privately with that owner, including everything after the #. Anyone with the link and email can reset the password for 15 minutes. A successful password change invalidates all outstanding reset links. Previously issued sign-in tokens remain active until expiry. No email is sent automatically.

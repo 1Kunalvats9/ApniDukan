@@ -81,11 +81,9 @@ const Login = () => {
             <div>
               <div className="flex items-center justify-between text-sm font-medium">
                 <label htmlFor="password" className="text-slate-700">Password</label>
-                {process.env.NODE_ENV === 'development' && (
-                  <Link href="/forgot-password" className="text-indigo-600 hover:text-indigo-500">
-                    Forgot password?
-                  </Link>
-                )}
+                <Link href="/forgot-password" className="text-indigo-600 hover:text-indigo-500">
+                  Forgot password?
+                </Link>
               </div>
               <div className="mt-1 relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">

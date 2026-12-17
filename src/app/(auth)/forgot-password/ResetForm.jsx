@@ -26,12 +26,18 @@ export default function ResetForm() {
     setError('');
     setLoading(true);
     try {
+      const recoveryToken = window.location.hash.slice(1);
+      const session = localStorage.getItem('token');
+      const headers = { 'Content-Type': 'application/json' };
+      if (recoveryToken) data.recoveryToken = recoveryToken;
+      else if (session) headers.Authorization = `Bearer ${session}`;
       const response = await fetch('/api/auth/forgot-password', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(data),
       });
       if (response.ok) {
+        if (recoveryToken) window.history.replaceState(null, '', window.location.pathname);
         setComplete(true);
       } else {
         setError((await response.json()).message);
@@ -57,6 +63,12 @@ export default function ResetForm() {
             </p>
           ) : (
             <form className="space-y-6" onSubmit={handleSubmit}>
+              {process.env.NODE_ENV === 'production' && (
+                <p className="text-sm text-slate-600">
+                  Use a browser where you’re signed in to this account. If you’re signed out,
+                  ask your administrator for a one-time reset link and open it to use this form.
+                </p>
+              )}
               {fields.map(({ name, label, icon: Icon }) => (
                 <div key={name}>
                   <label htmlFor={name} className="block text-sm font-medium text-slate-700">{label}</label>
