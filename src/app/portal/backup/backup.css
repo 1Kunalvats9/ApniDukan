@@ -1,0 +1,20 @@
+.backups fieldset,.backup-group{min-width:0}
+.backup-group,.backup-form,.backups label{display:grid;gap:16px}
+.backups label{gap:6px;font-weight:520}
+.backup-form,.backups summary{padding:20px 22px}
+.backups summary{font-weight:600;cursor:pointer}
+.backup-form{border-top:1px solid var(--rule)}
+.backups .backup-check{display:flex;align-items:flex-start;gap:10px;font-weight:440}
+.backups input:not([type=checkbox]),.backups select{width:100%;min-width:0;max-width:100%;border:1px solid #acafa3;border-radius:8px;background:white;padding:10px 12px}
+.backups input[type=checkbox]{margin-top:3px;flex:none;width:18px;height:18px;accent-color:var(--pine)}
+.backups input::file-selector-button{font-weight:600;margin-right:10px;cursor:pointer}
+.backups button:disabled{cursor:default;opacity:.55}
+.backups .work-link{text-decoration:underline;text-underline-offset:4px}
+.backups .backup-feedback:empty{display:none}
+.backup-feedback{scroll-margin-top:110px}
+.backups .backup-feedback p{background:#d9eddf;color:var(--pine);padding:15px 18px;border-radius:10px}
+.backups .backup-feedback [role=alert]{color:#842615;background:#ffebe1}
+.backups table{text-align:right;font-variant-numeric:tabular-nums}
+.backups th:first-child{text-align:left;text-transform:capitalize}
+.backups th,.backups td{padding:8px 0;border-bottom:1px solid var(--rule)}
+@container(max-width:540px){.backup-form,.backups summary{padding:16px}}

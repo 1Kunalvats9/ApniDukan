@@ -1,0 +1,15 @@
+.account-shell{background:var(--cream);color:var(--ink);min-height:100dvh;padding:40px 0}
+.account-home{display:flex;justify-content:center}
+.account-shell>.min-h-screen{min-height:0;padding:40px 16px;background:transparent}
+.account-shell .lucide-store{display:none}
+.account-shell :is(h1,h2){font:400 clamp(42px,5vw,51px)/1.03 var(--dukaan-display),serif;letter-spacing:-.05em;margin-top:0;color:var(--ink)}
+.account-shell .bg-white{border:1px solid #deded2;border-radius:18px;background:#fffefa;box-shadow:0 5px 18px #14142606}
+.account-shell :is(input,select){font-size:16px;min-height:46px;border-color:#c9ccc1;border-radius:8px;background:white;color:var(--ink)}
+.account-shell input:focus{outline:2px solid var(--pine);outline-offset:1px}
+.account-shell :is(a:not(.account-home),label,p){font-size:15px}
+.account-shell a:not(.account-home){color:var(--pine);font-weight:600}
+.account-shell button[type=submit],.account-shell button.bg-indigo-600{background:var(--lilac);border:1.5px solid var(--ink);box-shadow:0 2px var(--ink);color:var(--ink);padding:12px;font:570 16px var(--dukaan-sans),sans-serif;border-radius:9px}
+.account-shell button:hover{background:#e2beff}
+.account-shell select{appearance:auto;padding-right:12px;cursor:pointer}
+.account-shell .relative input,.account-shell .relative select{padding-left:40px}
+.account-shell svg{flex-shrink:0}

@@ -158,3 +158,16 @@
     background-size: 50px 50px;
   }
 }
+:root {
+  --cream: #ffffed;
+  --ink: #1a191a;
+  --pine: #214e47;
+  --lilac: #edd8ff;
+}
+body { font-family: var(--dukaan-sans), Arial, sans-serif; }
+button:not(:disabled), summary { cursor: pointer; }
+.dukaan-wordmark {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 740 1.34rem/1 var(--dukaan-sans), sans-serif;
+  letter-spacing: -.055em; white-space: nowrap;
+}

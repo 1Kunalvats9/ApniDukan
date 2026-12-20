@@ -1,0 +1,64 @@
+.sale-view{--counter-green:#204b42;gap:18px}
+.sale-view .sale-columns{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:20px}
+.sale-catalog{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#current-cart,#sale-start{scroll-margin-top:94px}
+#current-cart{position:sticky;top:92px}
+.scan-console{background:var(--counter-green);color:var(--cream);border-radius:16px;padding:18px 20px 15px}
+.scan-console label,.scan-console>div,.scan-console button,.product-heading,.sale-products li,.sale-item-actions,.receipt-head,.receipt-head h2,.show-products,.jump-cart{display:flex;align-items:center;gap:9px}
+.scan-console label{font-weight:590;font-size:1.16rem;margin-bottom:13px}
+.scan-console>div{background:white;border-radius:10px;padding:5px 5px 5px 14px}
+.scan-console>div:focus-within{outline:2px solid var(--lilac);outline-offset:3px}
+.scan-console input{width:100%;outline:none;font-weight:520;color:#1e211e}
+.scan-console input::placeholder{color:#64706a;font-weight:420}
+.scan-console button{background:var(--lilac);padding:9px 14px;border-radius:7px;color:var(--ink);font-weight:600}
+.scan-console small,.sale-products small{display:block;font-size:.9rem;line-height:1.45;font-weight:430}
+.scan-console small{margin-top:10px;color:#e5f4e8}
+.product-heading,.receipt-head{justify-content:space-between;flex-wrap:wrap;padding:17px 19px}
+.product-heading h2,.receipt-head h2{font-size:1.15rem;letter-spacing:-.025em}
+.product-heading a{font-size:.95rem;color:var(--pine)}
+.sale-products .shop-search{width:auto;margin:0 18px 14px}
+.sale-products ul{max-height:48dvh;overflow:auto;overscroll-behavior:contain}
+.sale-products li{border-top:1px solid var(--rule);padding:13px 17px;gap:14px}
+.sale-products li:hover{background:#fafaf4}
+.sale-products li>div:first-child{flex:1 1 auto;min-width:0}
+.sale-products small{color:var(--muted);margin-top:2px}
+.sale-products li strong,.sale-products li b{font-weight:610}
+.sale-products li strong{text-align:right;white-space:nowrap}
+.sale-item-actions{gap:6px}
+.sale-item-actions button{display:grid;place-items:center;border:1px solid var(--rule);border-radius:9px;width:44px;height:42px;font-weight:550;font-size:.92rem}
+.sale-item-actions button:last-child{color:var(--cream);background:var(--pine)}
+.sale-item-actions button:hover:not(:disabled){background:var(--lilac);color:var(--ink);border-color:var(--ink)}
+.show-products,.jump-cart{padding:13px;justify-content:center;width:100%;color:var(--pine);font-weight:550}
+.jump-cart{display:none}
+.receipt-head{border-bottom:1px dashed #b5beb5;background:#fbfbef;border-radius:14px 14px 0 0}
+.receipt-head button{font-weight:520;color:#954129;font-size:.95rem}
+.sale-view .receipt-footer{margin-top:auto;border-top:1px dashed #b5beb5;padding:18px 20px 21px}
+.sale-view .receipt-footer>div:first-child span{font-size:1.38rem;letter-spacing:-.03em;font-weight:620}
+.receipt-footer .sale-checkout{width:100%;min-height:52px;font-weight:610;font-size:1.1rem}
+.sale-view .sale-cart .overflow-y-auto.flex-grow{max-height:42dvh}
+.sale-view .cart-line{padding:14px 16px;gap:10px}
+.sale-view .cart-line button{border-radius:7px;box-shadow:none;transition:none}
+.sale-view .cart-line .text-xs{font-size:.88rem}
+.sale-view .cart-line input{font-weight:600}
+.sale-view .cart-line input::-webkit-inner-spin-button{appearance:none}
+@media(min-width:941px) and (max-width:1190px),(max-width:805px),(max-height:720px){
+ #current-cart{position:static}
+}
+@media(min-width:941px) and (max-width:1120px),(max-width:805px){
+ .sale-view .sale-columns{grid-template-columns:minmax(0,1fr);gap:12px}
+ .jump-cart{display:flex}
+ .sale-catalog{gap:12px}
+ .sale-catalog .jump-cart{background:var(--pine);border-radius:10px;color:var(--cream)}
+ .sale-products ul{max-height:35dvh}
+}
+@media(max-width:520px){
+ .scan-console,.sale-view .receipt-footer{padding:15px}
+ .sale-products li{gap:8px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .sale-products li strong{text-align:left;grid-row:2}
+ .sale-products li strong small{display:inline;margin-left:5px}
+ .sale-products .sale-item-actions{grid-column:2;grid-row:1 / 3}
+ .sale-products .shop-search{margin-inline:12px}
+ .product-heading,.receipt-head{padding:14px}
+ .sale-view .work-title{gap:10px}
+ .sale-view .work-title .work-secondary{font-size:.9rem;padding:8px 10px}
+}
