@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CloudUpload, Download, RefreshCw } from 'lucide-react';
 import { useAppContext } from '@/context/AppContext';
+import { nextReceipt } from '@/lib/receipt';
 import { useAuth } from '@/context/AuthContext';
 import { displayDate, setBackupPrefs, useBackupPrefs } from '@/lib/backup/reminders';
 import { activateRestore, readSafety, readSnapshot, registerOwner, safetyHistory } from '@/utils/storage';
@@ -17,7 +18,7 @@ type Legacy = Pick<RegisterData, 'products'|'customers'|'sales'> & Partial<Entry
 type Preview = { source: string; before: RegisterData; hash: string; data: RegisterData; records?: ShopRecords };
 
 export default function Backups() {
-  const { products, customers, sales, carts, refreshData } = useAppContext();
+  const { products, customers, sales, carts, refreshData, receiptSettings } = useAppContext();
   const { user } = useAuth();
   const localOnly = registerOwner() === 'device';
   const { prefs } = useBackupPrefs();
@@ -172,7 +173,7 @@ export default function Backups() {
           <div>Current sales <b>₹{preview.before.sales.reduce((sum, sale)=>sum+sale.total,0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div>
           <div>Backup sales <b>₹{preview.data.sales.reduce((sum, sale)=>sum+sale.total,0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div>
         </div>
-        <b>Next bill #{Math.max(counterFloor(preview.before), counterFloor(preview.data)) + 1}</b>
+        <b>Next bill {nextReceipt(receiptSettings, Math.max(counterFloor(preview.before),counterFloor(preview.data))).number}</b>
         {preview.records && <div><p>{preview.records.parties.length} suppliers and {preview.records.bills.length} supplier bills are archived. Switching leaves live supplier records unchanged.</p>
           <button className="work-link" onClick={() => download(preview.records, 'supplier-records')}>Export supplier records as unencrypted JSON</button></div>}
         <label className="backup-check"><input type="checkbox" checked={accept} onChange={e => setAccept(e.target.checked)}/>I confirm these records belong to {user?.shopName || 'this register'} and want to switch this device to the backup.</label>

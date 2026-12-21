@@ -7,7 +7,7 @@ const version = prefix + '__REGISTER_BUILD__';
 const routes = new Set([
   '/', '/login', '/portal', ...[
     'dashboard', 'inventory', 'sell', 'add-product', 'customers', 'accounting',
-    'analytics', 'print-barcode', 'backup', 'profile', 'parties',
+    'analytics', 'print-barcode', 'backup', 'receipts', 'profile', 'parties',
   ].map(name => '/portal/' + name),
 ]);
 

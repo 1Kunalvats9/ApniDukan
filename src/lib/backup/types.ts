@@ -25,6 +25,7 @@ export interface Customer { id: string; phoneNumber: string; createdAt?: string 
 export interface Sale {
   id: string
   billNumber?: number
+  receiptNumber?: string
   date: string
   customerId: string
   customerPhone?: string

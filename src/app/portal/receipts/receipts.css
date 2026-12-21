@@ -1,0 +1,57 @@
+.receipt-editor {scroll-margin-top:94px}
+.design-grid {display:grid;grid-template-columns:minmax(0,1.18fr) minmax(360px,1fr);gap:24px;align-items:start}
+.design-tools {display:grid;gap:18px;min-width:0}
+.design-tools .shop-form {gap:14px}
+.design-tools textarea {resize:vertical;min-height:66px}
+.design-tools label {font-size:.95rem}
+.design-tools label small {font-weight:420;font-size:.87rem}
+.design-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.design-tabs,.paper-sizes {display:flex;gap:3px;padding:4px;background:#eff0e7;border-radius:10px}
+.design-tabs {margin:14px}
+.design-tabs button,.paper-sizes button {border-radius:7px;padding:9px 10px;line-height:1.3;font-size:.93rem;font-weight:550;flex:auto;transition:background .16s,color .16s}
+.design-tabs button[aria-pressed=true] {background:var(--pine);color:var(--cream)}
+.design-tabs button[aria-pressed=false]:hover,.paper-sizes button:hover{background:#ffffffab}
+.design-preview {position:sticky;top:94px;display:grid;justify-items:center;gap:18px;padding:20px;background:#e6eee7;border:1px solid #d2ded5;border-radius:16px;min-width:0;scroll-margin-top:84px}
+.preview-head,.design-save,.block-tools,.number-preview {width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.paper-sizes {background:#cfded4}
+.paper-sizes button {padding:7px 11px;font-size:.875rem}
+.paper-sizes button[aria-pressed=true] {background:#fffef7;box-shadow:0 1px 3px #254d4114}
+.paper-tray {display:flex;justify-content:center;width:100%;min-width:0;overflow:auto;max-height:max(315px,calc(100dvh - 360px));padding:8px 4px 20px}
+.preview-sheet {position:relative;align-self:flex-start;background:white;max-width:100%;box-shadow:0 6px 16px #1b41351a,0 1px 3px #1b413511}
+.preview-sheet:after {content:'';position:absolute;top:calc(100% - 1px);left:0;right:0;height:7px;background:linear-gradient(135deg,white 50%,transparent 50%) left top/10px 10px repeat-x,linear-gradient(225deg,white 50%,transparent 50%) left top/10px 10px repeat-x}
+.design-preview>p {font-size:.875rem;text-align:center;max-width:350px}
+.number-preview {background:var(--pine);color:var(--cream);padding:16px 18px;border-radius:10px}
+.number-preview div {display:grid;min-width:0}
+.number-preview small {color:#dce9df}
+.number-preview b {overflow-wrap:anywhere;font-size:1.18rem;font-variant-numeric:tabular-nums}
+.receipt-editor [role=alert] {color:#8a3323;background:#fbe7dc;border-radius:9px;padding:12px}
+.design-tools .design-switch {display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.register-app .design-tools .design-switch input {appearance:none;cursor:pointer;margin:0;width:42px;min-width:42px;height:24px;background:#c5cbc6;border-radius:24px;padding:3px;transition:background .16s}
+.design-switch input:before {content:'';display:block;height:18px;width:18px;background:white;border-radius:50%;box-shadow:0 1px 3px #23271529;transition:transform .17s}
+.register-app .design-tools .design-switch input:checked {background:var(--pine)}
+.design-switch input:checked:before {transform:translateX(18px)}
+.custom-block {display:grid;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:18px}
+.block-tools {gap:2px}
+.block-tools b {margin-right:auto}
+.block-tools button {display:grid;place-items:center;width:35px;height:35px;border-radius:7px}
+.block-tools button:last-child {color:#943f34}
+.block-tools button:hover {background:#f1f2eb}
+.design-tools .work-secondary {padding:8px 12px;font-size:.925rem;min-height:40px}
+.design-save {scroll-margin-top:90px}
+.preview-jump {display:none}
+@container(max-width:780px){
+ .design-grid {grid-template-columns:minmax(0,1fr);gap:22px}
+ .design-preview {position:static}
+ .preview-jump {display:inline-flex}
+ .receipt-editor .work-title .work-action{width:auto}
+ .paper-tray {max-height:none}
+}
+@container(max-width:460px){
+ .design-pair{grid-template-columns:minmax(0,1fr)}
+ .design-tabs{margin:10px}
+ .design-tabs button{padding:10px 5px;font-size:.87rem}
+ .design-preview{padding:14px 9px}
+ .receipt-editor .work-title .work-buttons{gap:8px}
+ .receipt-editor .work-title button{font-size:.9rem;padding:9px 10px}
+ .preview-head {padding-inline:6px}
+}

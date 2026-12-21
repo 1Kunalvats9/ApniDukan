@@ -2,7 +2,7 @@
 import type { Product, Customer, Sale } from '@/lib/backup/types';
 
 
-import { printReceipt } from '@/lib/receipt';
+import { printReceipt, receiptNumber } from '@/lib/receipt';
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { ShoppingBag, ScanBarcode, Phone, X, Check, Receipt, Plus, Search, ArrowDown, ArrowUp, ArrowRight } from 'lucide-react';
 import { useAppContext } from '../../../context/AppContext';
@@ -16,7 +16,7 @@ import Link from 'next/link';
 
 const SellPage = () => {
   const { 
-    products, counter, searchProducts,
+    products, nextBill, searchProducts,
     sales,
     carts,
     activeCartId,
@@ -140,7 +140,7 @@ const SellPage = () => {
               monthTotal += amount;
               rows.push([
                 new Date(sale.date).toLocaleString('en-IN'),
-                sale.billNumber ?? '',
+                receiptNumber(sale),
                 sale.customerId || '',
                 item.name,
                 qtyStr,
@@ -429,10 +429,13 @@ const SellPage = () => {
   return (
     <div className="sale-view">
       <div className="work-title">
-        <div><p>{new Date().toLocaleDateString('en-IN', { weekday:'long', month:'long', day:'numeric' })}</p><h1>New sale <span>#{counter + 1}</span></h1></div>
+        <div><p>{new Date().toLocaleDateString('en-IN', { weekday:'long', month:'long', day:'numeric' })}</p><h1>New sale <span>{nextBill}</span></h1></div>
+        <div className="work-buttons">
+        <Link className="work-secondary" href="/portal/receipts"><Receipt size={18}/>Receipt design</Link>
         <button className="work-secondary" onClick={()=>{setShowExportModal(true);setExportError('');}} disabled={exporting}>
-          <Receipt size={18}/>{exporting ? 'Preparing…' : 'Export sales'}
+          {exporting ? 'Preparing…' : 'Export sales'}
         </button>
+        </div>
       </div>
       <CartSelector
         carts={carts}
@@ -597,7 +600,7 @@ const SellPage = () => {
             </div>
             <h2 className="text-2xl font-bold mb-2">Sale complete</h2>
             <p className="text-slate-600 mb-6">
-              Bill #{receipt?.billNumber} · ₹{receipt?.total.toFixed(2)} saved on this register.
+              Bill {receipt && receiptNumber(receipt)} · ₹{receipt?.total.toFixed(2)} saved on this register.
             </p>
             <button className="work-secondary w-full mb-3" onClick={()=>{
               if (receipt && !printReceipt(receipt,receipt.customerPhone)) alert('Allow pop-ups to print this receipt.');

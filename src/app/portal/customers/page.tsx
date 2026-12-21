@@ -1,6 +1,6 @@
 'use client';
 
-import { printReceipt } from '@/lib/receipt';
+import { printReceipt, receiptNumber } from '@/lib/receipt';
 import { useSearchParams } from 'next/navigation';
 import React, { useState } from 'react';
 import { Search, X, Phone, Calendar, User, ShoppingBag } from 'lucide-react';
@@ -136,7 +136,7 @@ const CustomerHistory = () => {
                       <User size={24} />
                     </div>
                     <div className="ml-4">
-                      <h2 className="text-lg font-semibold">{billFilter ? 'Bill #'+billFilter : 'Purchase history'}</h2>
+                      <h2 className="text-lg font-semibold">{billFilter ? 'Bill '+(customerSales[0] ? receiptNumber(customerSales[0]) : billFilter) : 'Purchase history'}</h2>
                       <div className="flex items-center text-sm text-slate-600">
                         <Phone size={14} className="mr-1" />
                         <span>{customerDetails?.phoneNumber}</span>
@@ -160,7 +160,7 @@ const CustomerHistory = () => {
                               <div className="flex items-center justify-between mb-2">
                                 <div className="flex items-center text-sm text-slate-500">
                                   <Calendar size={14} className="mr-1" />
-                                  <span>{sale.billNumber ? 'Bill #' + sale.billNumber + ' · ' : ''}{new Date(sale.date).toLocaleString('en-IN')}</span>
+                                  <span>{sale.billNumber ? 'Bill ' + receiptNumber(sale) + ' · ' : ''}{new Date(sale.date).toLocaleString('en-IN')}</span>
                                 </div>
                                 <div className="work-buttons"><span className="font-semibold text-green-600">₹{sale.total.toFixed(2)}</span>
                                 <button className="work-link" onClick={()=>{if (!printReceipt(sale,customerDetails?.phoneNumber || sale.customerPhone)) alert('Allow pop-ups to print this receipt.');}}>Print receipt</button></div>

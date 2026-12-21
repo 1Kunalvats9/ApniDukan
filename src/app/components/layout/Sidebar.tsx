@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useLayoutEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { Settings, LayoutDashboard, Package, PlusCircle, Users, ShoppingCart, Printer, ChartNoAxesColumn, LogOut, DatabaseBackup, FileText, BookOpen, X } from 'lucide-react';
+import { ReceiptText, Settings, LayoutDashboard, Package, PlusCircle, Users, ShoppingCart, Printer, ChartNoAxesColumn, LogOut, DatabaseBackup, FileText, BookOpen, X } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import Brand from '../Brand';
 
@@ -18,6 +18,7 @@ export const links = [
   ['analytics', 'Analytics', ChartNoAxesColumn],
   ['accounting', 'Accounting', BookOpen],
   ['backup', 'Backups', DatabaseBackup],
+  ['receipts', 'Receipt design', ReceiptText],
   ['profile', 'Shop settings', Settings],
 ] as const;
 

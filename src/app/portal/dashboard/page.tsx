@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { receiptNumber } from '@/lib/receipt';
 import { ArrowRight, CloudUpload, Plus, Printer, ShoppingCart, ChartNoAxesColumn, ReceiptText, Package, Clock3 } from 'lucide-react';
 import { useAppContext } from '@/context/AppContext';
 import { useBackupPrefs, setBackupPrefs, displayDate } from '@/lib/backup/reminders';
@@ -10,7 +11,7 @@ const count = new Intl.NumberFormat('en-IN');
 const actions = [['add-product','Add product',Plus],['print-barcode','Print labels',Printer],['analytics','View reports',ChartNoAxesColumn]] as const;
 
 export default function Dashboard() {
-  const { analytics, products, sales, customers, counter } = useAppContext();
+  const { analytics, products, sales, customers, nextBill } = useAppContext();
   const { prefs, due } = useBackupPrefs();
   const now = new Date();
   const today = sales.filter(s=>new Date(s.date).toDateString()===now.toDateString());
@@ -27,7 +28,7 @@ export default function Dashboard() {
     <div className="work-title">
       <div><p>{now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
         <h1>Shop overview</h1></div>
-      <Link className="work-action" href="/portal/sell"><ShoppingCart size={20}/>New sale <span>#{counter+1}</span></Link>
+      <Link className="work-action" href="/portal/sell"><ShoppingCart size={20}/>New sale <span>{nextBill}</span></Link>
     </div>
 
     <dl className="work-metrics">{stats.map(([label,value,caption])=>
@@ -51,7 +52,7 @@ export default function Dashboard() {
         <h2>Recent sales <Link href="/portal/customers">Customers <ArrowRight size={16}/></Link></h2>
         {!recent.length && <div className="work-empty"><ReceiptText size={30}/><b>No sales yet</b><p>Finished bills will appear here.</p><Link href="/portal/sell">Start a bill <ArrowRight size={16}/></Link></div>}
         {recent.map((sale,index)=><div key={sale.id || index} className="work-row">
-          <div><b>{sale.billNumber?'Bill #'+sale.billNumber:'Sale'}</b>
+          <div><b>{sale.billNumber?'Bill '+receiptNumber(sale):'Sale'}</b>
             <p>{sale.customerPhone || customers.find(c=>c.id===sale.customerId)?.phoneNumber || 'Walk-in'} · {displayDate(sale.date)}</p></div>
           <strong>{money.format(sale.total)}</strong>
         </div>)}

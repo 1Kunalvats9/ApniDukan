@@ -1,6 +1,7 @@
 'use client'
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { v4 as uuidv4 } from 'uuid';
+import { nextReceipt, readReceiptSettings, receiptKey, receiptNumber, type ReceiptSettings } from '../lib/receipt';
 import { loadRegister, saveProducts, saveExpenses, saveLiabilities, saveCheckout } from '../utils/storage';
 import { generateEAN13 } from '../utils/barcodeGenerator';
 
@@ -94,6 +95,23 @@ function useRegister() {
   // or register change invalidates a stale draft from a previous page load.
   const [draftKey, setDraftKey] = useState('');
   const [counter, setCounter] = useState(0);
+  const [receiptSettings, setReceiptSettings] = useState(readReceiptSettings);
+  const [settingsKey] = useState(receiptKey);
+  const issued = useMemo(() => new Set(sales.map(receiptNumber)), [sales]);
+  const upcoming = nextReceipt(receiptSettings, counter);
+  useEffect(() => {
+    const refresh = (e: StorageEvent) => {
+      if (e.key === settingsKey) setReceiptSettings(readReceiptSettings());
+    };
+    window.addEventListener('storage', refresh);
+    return () => window.removeEventListener('storage', refresh);
+  }, [settingsKey]);
+  const saveReceiptSettings = useCallback((settings: ReceiptSettings) => {
+    if (settingsKey !== receiptKey()) throw new Error('Shop changed. Reload before saving.');
+    if (issued.has(nextReceipt(settings,counter).number)) throw new Error('That number is already in use. Choose another prefix or starting number.');
+    localStorage.setItem(settingsKey, JSON.stringify(settings));
+    setReceiptSettings(settings);
+  }, [settingsKey, issued, counter]);
   const [loadError, setLoadError] = useState('');
   const refreshData = useCallback(async (restoreCarts = false, initial = false, committed?: Awaited<ReturnType<typeof loadRegister>>) => {
     try {
@@ -298,7 +316,10 @@ function useRegister() {
     
     if (!targetCart || targetCart.items.length === 0) return;
     
-    const billNumber = counter + 1;
+    const { sequence: billNumber, number } = nextReceipt(receiptSettings, counter);
+    if (!Number.isSafeInteger(billNumber) || issued.has(number)) {
+      throw new Error('Check the next number in Receipt design before finishing this sale.');
+    }
     const currentCustomers = [...customers];
     let customer = currentCustomers.find(c => c.phoneNumber === customerPhone);
     if (!customer) {
@@ -323,7 +344,7 @@ function useRegister() {
 
     const newSale = {
       id: uuidv4(),
-      billNumber: billNumber,
+      billNumber, receiptNumber: number,
       customerId: customerId,
       customerPhone,
       items: targetCart.items.map(item => ({...item})),
@@ -346,7 +367,7 @@ function useRegister() {
     await refreshData(false, false, committed);
     
     return newSale;
-  }, [carts, activeCartId, products, customers, sales, counter, refreshData]);
+  }, [carts, activeCartId, products, customers, sales, counter, refreshData, receiptSettings, issued]);
 
   const addExpense = useCallback(async (expenseData: Omit<LedgerEntry,'id'|'date'>) => {
     const updatedExpenses = [...expenses, { id: uuidv4(), ...expenseData, date: new Date().toISOString() }];
@@ -395,7 +416,7 @@ function useRegister() {
 
   const value = {
     products, carts, activeCartId, customers, sales, expenses, liabilities, analytics, accounting,
-    lastUpdate, loading,
+    lastUpdate, loading, receiptSettings, saveReceiptSettings, nextBill: upcoming.number,
     isEditingQuantity, setIsEditingQuantity,
     addProduct, updateProduct, deleteProduct, getProductByBarcode, getProductByHsnSacCode,
     productsById: catalog.byId, searchProducts, addToCart, updateCartItem, removeFromCart, clearCart, checkout,
